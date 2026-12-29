@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AdminPanelSettings
 import androidx.compose.material.icons.outlined.Terminal
@@ -34,6 +33,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.lineageos.pcroot.R
 import org.lineageos.pcroot.core.Choice
+import org.lineageos.pcui.scroll.desktopVerticalScroll
 
 /** The question: who asks, for what, and three answers. */
 @Composable
@@ -114,7 +114,7 @@ private fun CommandBox(command: String) {
             Text(
                 command,
                 style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace),
-                modifier = Modifier.heightIn(max = 160.dp).verticalScroll(rememberScrollState()),
+                modifier = Modifier.heightIn(max = 160.dp).desktopVerticalScroll(rememberScrollState()),
             )
         }
     }

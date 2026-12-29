@@ -35,6 +35,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
@@ -100,6 +101,7 @@ import org.lineageos.pcroot.core.Grant
 import org.lineageos.pcroot.core.Outcome
 import org.lineageos.pcroot.core.RootLogEntry
 import org.lineageos.pcroot.core.ShizukuState
+import org.lineageos.pcui.scroll.desktopScroll
 
 private const val REFRESH_MILLIS = 2000L
 private const val RECENT_COUNT = 5
@@ -266,8 +268,10 @@ private fun readSnapshot(context: Context, store: RootStore, passwords: Password
 /** A scrolling page: its header and content in a centered column that keeps a readable width. */
 @Composable
 private fun PageColumn(page: Page, actions: @Composable RowScope.() -> Unit = {}, content: LazyListScope.() -> Unit) {
+    val listState = rememberLazyListState()
     LazyColumn(
-        Modifier.fillMaxSize(),
+        Modifier.fillMaxSize().desktopScroll(listState),
+        state = listState,
         contentPadding = PaddingValues(start = 8.dp, end = PAGE_PADDING, top = PAGE_PADDING, bottom = PAGE_PADDING),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
